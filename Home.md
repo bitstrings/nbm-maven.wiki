@@ -1,0 +1,1 @@
+Welcome to the nbm-maven-plugin wiki!
