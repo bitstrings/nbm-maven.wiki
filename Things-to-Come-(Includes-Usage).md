@@ -1,7 +1,7 @@
 ### Version 3.11.1
 
  * New `<jarsConfigs>` - Brings per Jar configuration;
- * Permissions and Codebase manifest attributes part of `<jarsConfig>`;
+ * Permissions and Codebase (and others) manifest attributes part of `<jarsConfig>`;
  * Signing got a little faster (less IO);
  * More compact signing output.
 
