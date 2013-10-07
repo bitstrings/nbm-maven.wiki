@@ -1,10 +1,8 @@
 All releases and snapshots are available through Maven Central.
 
-**NOTICE** the groupId is `org.bitstrings.maven.plugins`.
+Group ID: `org.bitstrings.maven.plugins`
 
-Group ID: **org.bitstrings.maven.plugins**
-
-Artifact ID: **nbm-maven-plugin**
+Artifact ID: `nbm-maven-plugin`
 
 
 ## Latest Available
