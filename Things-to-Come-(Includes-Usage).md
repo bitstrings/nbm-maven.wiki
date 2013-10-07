@@ -47,7 +47,7 @@ Structure:
 ```
 ##### jarsConfig/jarSet
 
-Standard Maven includes/excludes syntax. If no `<jarSet>` is defined then all jars all selected.
+Standard Maven *includes/excludes* syntax. If no `<jarSet>` is defined then all jars all selected.
 
 ##### jarsConfig/manifestEntries
 
