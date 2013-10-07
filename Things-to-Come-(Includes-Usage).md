@@ -100,7 +100,7 @@ Structure:
                     </webappResource>
                 </webappResources>
                 <jarsConfigs>
-                    <jarsConfig>
+                    <jarsConfig> <!-- no jarSet so all jars will contain these attributes -->
                         <manifestEntries>
                             <permissions>all-permissions</permissions>
                             <codebase>*</codebase>
