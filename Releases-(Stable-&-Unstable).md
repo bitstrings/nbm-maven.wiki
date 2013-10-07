@@ -17,6 +17,8 @@ Version: **3.11**
 
 Version: **3.11.1-SNAPSHOT**
 
+Changelog: **https://github.com/bitstrings/nbm-maven/blob/master/CHANGELOG.md**
+
 ## Usage
 
 ```xml
