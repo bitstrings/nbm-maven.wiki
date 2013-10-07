@@ -7,6 +7,7 @@ NOTICE the groupId is `org.bitstrings.maven.plugins`.
 Version: **3.11**
 
 Group ID: **org.bitstrings.maven.plugins**
+
 Arrtifact ID: **nbm-maven-plugin**
 
 ## Usage
