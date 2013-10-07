@@ -2,6 +2,13 @@ Will be available through Maven Central.
 
 NOTICE the groupId is `org.bitstrings.maven.plugins`.
 
+## Latest Available
+
+Version: **3.11**
+
+Group ID: **org.bitstrings.maven.plugins**
+Arrtifact ID: **nbm-maven-plugin**
+
 ## Usage
 
 ```xml
