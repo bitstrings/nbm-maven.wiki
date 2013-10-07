@@ -5,6 +5,10 @@
  * Signing got a little faster (less IO);
  * More compact signing output.
 
+**NOTE**
+
+I am aware of that signing an already signed jar requires a second JNLP. I am looking into this. Sp I recommend using `<signingRemoveExistingSignatures>true</signingRemoveExistingSignatures>` for the time being.
+
 ### Goal `nbm:webstart-app`
 
 #### New Parameters
