@@ -15,7 +15,7 @@ Changelog: **https://github.com/bitstrings/nbm-maven/blob/master/CHANGELOG.md**
 
 ### Unstable
 
-Version: **3.11.1-SNAPSHOT**
+Version: **3.11.1-beta-1**
 
 Things to Come: **https://github.com/bitstrings/nbm-maven/wiki/Things-to-Come-%28Includes-Usage%29**
 
