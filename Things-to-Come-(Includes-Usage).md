@@ -16,7 +16,7 @@ I am aware that signing an already signed jar requires a second JNLP. I am looki
 |Parameters|Type|Description|
 |----------|----|-----------|
 |jarsConfigs|`List<JarsConfig>`|Specific configuration for Jars.  <br/>**Since: `3.11.1`**|
-|excludeStartupJarFromConfig|`boolean`|Exclude the `statup.jar` from being included in `<jarsConfig>`. <br/>**Default: `false`** <br/>**Since: `3.11.1`**|
+
 
 #### Jars Configuratons <jarsConfigs>
 
@@ -48,6 +48,8 @@ Structure:
 ##### jarsConfig/jarSet
 
 Standard Maven *includes/excludes* syntax. If no `<jarSet>` is defined then all jars all selected.
+
+The source base directory is the NetBeans application directory.
 
 ##### jarsConfig/manifestEntries
 
