@@ -7,7 +7,7 @@
 
 **NOTE**
 
-I am aware of that signing an already signed jar requires a second JNLP. I am looking into this. Sp I recommend using `<signingRemoveExistingSignatures>true</signingRemoveExistingSignatures>` for the time being.
+I am aware of that signing an already signed jar requires a second JNLP. I am looking into this. So I recommend using `<signingRemoveExistingSignatures>true</signingRemoveExistingSignatures>` for the time being.
 
 ### Goal `nbm:webstart-app`
 
