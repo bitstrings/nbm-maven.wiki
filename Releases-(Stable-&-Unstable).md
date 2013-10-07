@@ -1,6 +1,6 @@
-Will be available through Maven Central.
+All releases and snapshots are available through Maven Central.
 
-NOTICE the groupId is `org.bitstrings.maven.plugins`.
+**NOTICE** the groupId is `org.bitstrings.maven.plugins`.
 
 Group ID: **org.bitstrings.maven.plugins**
 
