@@ -5,16 +5,16 @@
  * Signing got a little faster (less IO);
  * More compact signing output.
 
-## Goal `nbm:webstart-app`
+### Goal `nbm:webstart-app`
 
-### New Parameters
+#### New Parameters
 
 |Parameters|Type|Description|
 |----------|----|-----------|
 |jarsConfigs|`List<JarsConfig>`|Specific configuration for Jars.  <br/>**Since: `3.11.1`**|
 |excludeStartupJarFromConfig|`boolean`|Exclude the `statup.jar` from being included in JarsConfig. <br/>**Default: `false`** <br/>**Since: `3.11.1`**|
 
-### Jars Configuratons <jarsConfigs>
+#### Jars Configuratons <jarsConfigs>
 
 Structure:
 
@@ -42,7 +42,7 @@ Structure:
 </jarsConfigs>
 ```
 
-#### jarsConfig/manifestEntries
+##### jarsConfig/manifestEntries
 
 |Parameters|Type|Description|
 |----------|----|-----------|
@@ -52,7 +52,7 @@ Structure:
 |trustedLibrary|`boolean`|Used to restrict the code base of the JAR to specific domains.<br/>**See: http://docs.oracle.com/javase/7/docs/technotes/guides/jweb/mixed_code.html**<br/>**Since: `3.11.1`**|
 |extraAttributes|`Map`|Extra manifest main attributes.<br/>**Since: `3.11.1`**|
 
-#### jarsConfig/manifestEntries/extraAttributes
+##### jarsConfig/manifestEntries/extraAttributes
 
 Structure:
 
