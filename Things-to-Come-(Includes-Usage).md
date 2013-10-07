@@ -32,7 +32,7 @@ Structure:
             <trustedLibrary/> <!-- true or false -->
         </manifestEntries>
         <removeExistingSignatures/> <!-- true or false -->
-        <jarSet>
+        <jarSet> <!-- not using any set will apply to all jars -->
             <includes>
                 <include/> <!-- ant style pattern -->
                 ...
@@ -45,6 +45,9 @@ Structure:
     </jarsConfig>
 </jarsConfigs>
 ```
+##### jarsConfig/jarSet
+
+Standard Maven includes/excludes syntax. If no `<jarSet>` is defined then all jars all selected.
 
 ##### jarsConfig/manifestEntries
 
@@ -66,6 +69,48 @@ Structure:
     <name2>value2</name2> <!-- attribute name/value -->
     ...
 </extraAttributes>
+```
+
+##### Usage
+
+```xml
+<plugin>
+    <groupId>org.bitstrings.maven.plugins</groupId>
+    <artifactId>nbm-maven-plugin</artifactId>
+    <extensions>true</extensions>
+    <executions>
+        <execution>
+            <goals>
+                <goal>webstart-app</goal>
+            </goals>
+            <configuration>
+                <masterJnlpFile>src/main/webstart/${brandingToken}.jnlp</masterJnlpFile>
+                <masterJnlpFileName>${brandingToken}</masterJnlpFileName>
+                <generateJnlpApplicationTemplate>true</generateJnlpApplicationTemplate>
+                <additionalArguments>-J-Xms384m -J-Xmx800m -J-XX:MaxPermSize=256m</additionalArguments>
+                <keystore>${jarsigner.keystore}</keystore>
+                <keystorealias>${jarsigner.alias}</keystorealias>
+                <keystorepassword>${jarsigner.storepass}</keystorepassword>
+                <keystoretype>${jarsigner.storetype}</keystoretype>
+                <signingRemoveExistingSignatures>true</signingRemoveExistingSignatures>
+                <signingThreads>-1</signingThreads>
+                <webappResources>
+                    <webappResource>
+                        <directory>src/main/resources</directory>
+                    </webappResource>
+                </webappResources>
+                <jarsConfigs>
+                    <jarsConfig>
+                        <manifestEntries>
+                            <permissions>all-permissions</permissions>
+                            <codebase>*</codebase>
+                        </manifestEntries>
+                    </jarsConfig>
+                </jarsConfigs>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
 ```
 
 ### Some Day
