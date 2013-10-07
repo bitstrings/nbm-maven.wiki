@@ -13,11 +13,13 @@ Artifact ID: **nbm-maven-plugin**
 
 Version: **3.11**
 
+Changelog: **https://github.com/bitstrings/nbm-maven/blob/master/CHANGELOG.md**
+
 ### Unstable
 
 Version: **3.11.1-SNAPSHOT**
 
-Changelog: **https://github.com/bitstrings/nbm-maven/blob/master/CHANGELOG.md**
+Things to Come: **https://github.com/bitstrings/nbm-maven/wiki/Things-to-Come-%28Includes-Usage%29**
 
 ## Usage
 
