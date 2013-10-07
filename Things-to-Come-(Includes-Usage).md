@@ -27,6 +27,7 @@ Structure:
             <trustedOnly/> <!-- true or false -->
             <trustedLibrary/> <!-- true or false -->
         </manifestEntries>
+        <removeExistingSignatures/> <!-- true or false -->
         <jarSet>
             <includes>
                 <include/> <!-- ant style pattern -->
