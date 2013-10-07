@@ -16,7 +16,7 @@ I am aware of that signing an already signed jar requires a second JNLP. I am lo
 |Parameters|Type|Description|
 |----------|----|-----------|
 |jarsConfigs|`List<JarsConfig>`|Specific configuration for Jars.  <br/>**Since: `3.11.1`**|
-|excludeStartupJarFromConfig|`boolean`|Exclude the `statup.jar` from being included in JarsConfig. <br/>**Default: `false`** <br/>**Since: `3.11.1`**|
+|excludeStartupJarFromConfig|`boolean`|Exclude the `statup.jar` from being included in `<jarsConfig>`. <br/>**Default: `false`** <br/>**Since: `3.11.1`**|
 
 #### Jars Configuratons <jarsConfigs>
 
