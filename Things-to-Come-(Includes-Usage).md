@@ -121,5 +121,6 @@ Structure:
 
 #### Goal `nbm:webstart-app`
 
+ * Pack200;
  * Multiple signature handling;
  * Better performance.
