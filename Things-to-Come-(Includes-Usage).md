@@ -2,14 +2,14 @@
 
 ### Version 3.11.1-1
 
+#### Goal `nbm:webstart-app`
+
+ * Add `Application-Name` manifest attribute (security);
  * Pack200.
 
 **NOTE**
 
 I am aware that signing an already signed jar requires a second JNLP. I am looking into this. So I recommend using `<signingRemoveExistingSignatures>true</signingRemoveExistingSignatures>` for the time being.
-
-### Goal `nbm:webstart-app`
-
 
 
 ### Some Day
