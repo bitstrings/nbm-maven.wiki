@@ -20,7 +20,7 @@
 
 |Parameters|Type|Description|
 |----------|----|-----------|
-|applicationName|`String`|The application name.<br/>**Since: `3.11.1-1`**|
+|applicationName|`String`|The application name. Manifest attribute: `Application-Name`. <br/>**Since: `3.11.1-1`**|
 
 
 **NOTE**
