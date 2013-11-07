@@ -7,16 +7,14 @@
  * Add `Application-Name` manifest attribute (security); **_DONE_**
  * Pack200.
 
-## Goal `nbm:webstart-app`
-
-### Added Parameters
+##### Added Parameters
 
 |Parameters|Type|Description|
 |----------|----|-----------|
 |applicationName|`String`|The application name which will get used for the `Application-Name` manifest attribute value. If not set, the branding token is used. This is only used if `autoManifestSecurityEntries` is enabled. <br/>**Default: `${netbeans.branding.token}`** <br/>**Since: `3.11.1-1`**|
 
 
-### jarsConfig/manifestEntries
+###### jarsConfig/manifestEntries
 
 |Parameters|Type|Description|
 |----------|----|-----------|
