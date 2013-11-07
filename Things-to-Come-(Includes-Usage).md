@@ -13,7 +13,14 @@
 
 |Parameters|Type|Description|
 |----------|----|-----------|
-|applicationName|`String`|The application name which will get used for the `Application-Name` manifest attribute value. If not set, the branding token is used. <br/>**Default: `${netbeans.branding.token}`** <br/>**Since: `3.11.1-1`**|
+|applicationName|`String`|The application name which will get used for the `Application-Name` manifest attribute value. If not set, the branding token is used. This is only used if `autoManifestSecurityEntries` is enabled. <br/>**Default: `${netbeans.branding.token}`** <br/>**Since: `3.11.1-1`**|
+
+
+### jarsConfig/manifestEntries
+
+|Parameters|Type|Description|
+|----------|----|-----------|
+|applicationName|`String`|The application name.<br/>**Since: `3.11.1-1`**|
 
 
 **NOTE**
