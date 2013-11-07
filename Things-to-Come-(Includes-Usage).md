@@ -13,7 +13,7 @@
 
 |Parameters|Type|Description|
 |----------|----|-----------|
-|applicationName|`String`| <br/>**Default: `the branding token`** <br/>**Since: `3.11.1-1`**|
+|applicationName|`String`|The application name which is used as the `Application-Name` manifest attribute value. If not set, the branding token is used. <br/>**Default: `${netbeans.branding.token}`** <br/>**Since: `3.11.1-1`**|
 
 
 **NOTE**
