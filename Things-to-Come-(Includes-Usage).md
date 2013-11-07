@@ -4,7 +4,7 @@
 
 #### Goal `nbm:webstart-app`
 
- * Add `Application-Name` manifest attribute (security);
+ * Add `Application-Name` manifest attribute (security); **_DONE_**
  * Pack200.
 
 **NOTE**
