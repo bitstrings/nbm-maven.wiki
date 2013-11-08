@@ -19,6 +19,8 @@
 |Parameters|Type|Description|
 |----------|----|-----------|
 |applicationName|`String`|The application name. Manifest attribute: `Application-Name`. <br/>**Since: `3.11.1-1`**|
+|applicationLibraryAllowableCodebase|`String`|Identifies the locations where your signed RIA is expected to be found. Manifest attribute: `Application-Library-Allowable-Codebase`. <br/>**Since: `3.11.1-1`**|
+|callerAllowableCodebase|`String`|Identify the domains from which JavaScript code can make calls to your RIA. Manifest attribute: `Caller-Allowable-Codebase`. <br/>**Since: `3.11.1-1`**|
 
 
 **NOTE**
