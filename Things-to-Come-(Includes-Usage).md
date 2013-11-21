@@ -13,7 +13,7 @@
 
 |Parameters|Type|Description|
 |----------|----|-----------|
-|applicationName|`String`|The application name which can be used as metadata. It is also used for the `Application-Name` manifest attribute value (if `autoManifestSecurityEntries` is enabled). <br/>**Default: If not set, the jnlp information/title, otherwise branding token is used.** <br/>**Since: `3.11.1-1`**|
+|applicationName|`String`|The application name which can be used as metadata. It is also used for the `Application-Name` manifest attribute value (if `autoManifestSecurityEntries` is enabled). <br/>**Default: `If not set, the jnlp information/title, otherwise branding token is used.`** <br/>**Since: `3.11.1-1`**|
 
 
 ###### jarsConfig/manifestEntries
