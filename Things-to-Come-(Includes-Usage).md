@@ -7,13 +7,13 @@
  * Add `Application-Name` manifest attribute (security); **_DONE_**
  * Add `Application-Library-Allowable-Codebase` manifest attribute (security); **_DONE_**
  * Add `Caller-Allowable-Codebase` manifest attribute (security); **_DONE_**
- * Pack200.
+ * Pack200. **_DONE_**
 
 ##### Added Parameters
 
 |Parameters|Type|Description|
 |----------|----|-----------|
-|applicationName|`String`|The application name which will get used for the `Application-Name` manifest attribute value. If not set, the branding token is used. This is only used if `autoManifestSecurityEntries` is enabled. <br/>**Default: `${netbeans.branding.token}`** <br/>**Since: `3.11.1-1`**|
+|applicationName|`String`|The application name which can be used as metadata. It is also used for the `Application-Name` manifest attribute value (if `autoManifestSecurityEntries` is enabled). <br/>**Default: If not set, the jnlp information/title, otherwise branding token is used.** <br/>**Since: `3.11.1-1`**|
 
 
 ###### jarsConfig/manifestEntries
