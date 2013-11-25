@@ -4,7 +4,7 @@
 
 #### Goal `nbm:webstart-app`
 
- * Multiple signatures.
+ * Multiple signatures handling.
 
 
 **NOTE**
