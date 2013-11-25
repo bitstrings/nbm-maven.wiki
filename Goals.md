@@ -16,6 +16,7 @@
 |webappResources|`List<Resource>`|Resources that should be included in the web archive (war). <br/>**Since: `3.11`**|
 |autoManifestSecurityEntries|`boolean`|Automatically populate the manifest with security attributes based on the master JNLP configuration. Should be set to `true` unless you explicitly use `<jarsConfig>` and the correct manifest entries. <br/>**Default: `true`**  <br/>**Since: `3.11.1`**|
 |jarsConfigs|`List<JarsConfig>`|Specific configuration for Jars.  <br/>**Since: `3.11.1`**|
+|applicationName|`String`|The application name which can be used as metadata. It is also used for the `Application-Name` manifest attribute value (if `autoManifestSecurityEntries` is enabled). <br/>**Default: `The jnlp information/title or the branding token.`** <br/>**Since: `3.11.1-1`**|
 
 ### Webapp Resources
 
@@ -93,10 +94,13 @@ The source base directory is relative to the NetBeans application directory.
 
 |Parameters|Type|Description|
 |----------|----|-----------|
-|permissions|`String`|Used to verify that the permissions level requested by the RIA when it runs matches the permissions level that was set when the JAR file was created.<br/>**Values: `sandbox`,`all-permissions`**<br/>**See: http://docs.oracle.com/javase/7/docs/technotes/guides/jweb/no_redeploy.html**<br/>**Since: `3.11.1`**|
-|codebase|`String`|Used to restrict the code base of the JAR to specific domains.<br/>**See: http://docs.oracle.com/javase/7/docs/technotes/guides/jweb/no_redeploy.html**<br/>**Since: `3.11.1`**|
-|trustedOnly|`boolean`|Used to restrict the code base of the JAR to specific domains.<br/>**See: http://docs.oracle.com/javase/7/docs/technotes/guides/jweb/mixed_code.html**<br/>**Since: `3.11.1`**|
-|trustedLibrary|`boolean`|Used to restrict the code base of the JAR to specific domains.<br/>**See: http://docs.oracle.com/javase/7/docs/technotes/guides/jweb/mixed_code.html**<br/>**Since: `3.11.1`**|
+|permissions|`String`|Used to verify that the permissions level requested by the RIA when it runs matches the permissions level that was set when the JAR file was created. Manifest attribute: `Permissions`. <br/>**Values: `sandbox`,`all-permissions`**<br/>**See: http://docs.oracle.com/javase/7/docs/technotes/guides/jweb/no_redeploy.html**<br/>**Since: `3.11.1`**|
+|codebase|`String`|Used to restrict the code base of the JAR to specific domains. Manifest attribute: `Codebase`. <br/>**See: http://docs.oracle.com/javase/7/docs/technotes/guides/jweb/no_redeploy.html**<br/>**Since: `3.11.1`**|
+|trustedOnly|`boolean`|Used to restrict the code base of the JAR to specific domains. Manifest attribute: `Trusted-Only`. <br/>**See: http://docs.oracle.com/javase/7/docs/technotes/guides/jweb/mixed_code.html**<br/>**Since: `3.11.1`**|
+|trustedLibrary|`boolean`|Used to restrict the code base of the JAR to specific domains. Manifest attribute: `Trusted-Library`. <br/>**See: http://docs.oracle.com/javase/7/docs/technotes/guides/jweb/mixed_code.html**<br/>**Since: `3.11.1`**|
+|applicationName|`String`|The application name. Manifest attribute: `Application-Name`. <br/>**Since: `3.11.1-1`**|
+|applicationLibraryAllowableCodebase|`String`|Identifies the locations where your signed RIA is expected to be found. Manifest attribute: `Application-Library-Allowable-Codebase`. <br/>**Since: `3.11.1-1`**|
+|callerAllowableCodebase|`String`|Identify the domains from which JavaScript code can make calls to your RIA. Manifest attribute: `Caller-Allowable-Codebase`. <br/>**Since: `3.11.1-1`**|
 |extraAttributes|`Map`|Extra manifest main attributes.<br/>**Since: `3.11.1`**|
 
 ### jarsConfig/manifestEntries/extraAttributes
@@ -110,3 +114,117 @@ Structure:
     ...
 </extraAttributes>
 ```
+
+### JNLP Application Template
+
+See http://docs.oracle.com/javase/7/docs/technotes/guides/jweb/signedJNLP.html
+
+The APPLICATION_TEMPLATE.JNLP is based on the JNLP. Only the `codebase` and `href` values are replaced by `*`.
+
+The file is placed inside the `startup.jar`.
+
+### Examples
+
+ * **Use 8 signing threads, remove existing signatures and include resources into war.**
+
+```xml
+<plugin>
+    <groupId>org.bitstrings.maven.plugins</groupId>
+    <artifactId>nbm-maven-plugin</artifactId>
+    <extensions>true</extensions>
+    <executions>
+        <execution>
+            <goals>
+                <goal>webstart-app</goal>
+            </goals>
+            <configuration>
+                <masterJnlpFile>src/main/webstart/${brandingToken}.jnlp</masterJnlpFile>
+                <masterJnlpFileName>${brandingToken}</masterJnlpFileName>
+                <generateJnlpApplicationTemplate>true</generateJnlpApplicationTemplate>
+                <additionalArguments>-J-Xms384m -J-Xmx800m -J-XX:MaxPermSize=256m -J-Djava.util.Arrays.useLegacyMergeSort=true</additionalArguments>
+                <keystore>${jarsigner.keystore}</keystore>
+                <keystorealias>${jarsigner.alias}</keystorealias>
+                <keystorepassword>${jarsigner.storepass}</keystorepassword>
+                <keystoretype>${jarsigner.storetype}</keystoretype>
+                <signingRemoveExistingSignatures>true</signingRemoveExistingSignatures>
+                <signingThreads>8</signingThreads>
+                <webappResources>
+                    <webappResource>
+                        <directory>src/main/resources</directory>
+                    </webappResource>
+                </webappResources>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+```
+
+ * **Remove existing signatures and make an exception for all JARs containing "commons" in its name (set Permissions to sandbox, the associated JNLP will be correclty configured).**
+
+```xml
+<plugin>
+    <groupId>org.bitstrings.maven.plugins</groupId>
+    <artifactId>nbm-maven-plugin</artifactId>
+    <extensions>true</extensions>
+    <executions>
+        <execution>
+            <goals>
+                <goal>webstart-app</goal>
+            </goals>
+            <configuration>
+                <masterJnlpFile>src/main/webstart/${brandingToken}.jnlp</masterJnlpFile>
+                <masterJnlpFileName>${brandingToken}</masterJnlpFileName>
+                <generateJnlpApplicationTemplate>true</generateJnlpApplicationTemplate>
+                <additionalArguments>-J-Xms384m -J-Xmx800m -J-XX:MaxPermSize=256m -J-Djava.util.Arrays.useLegacyMergeSort=true</additionalArguments>
+                <keystore>${jarsigner.keystore}</keystore>
+                <keystorealias>${jarsigner.alias}</keystorealias>
+                <keystorepassword>${jarsigner.storepass}</keystorepassword>
+                <keystoretype>${jarsigner.storetype}</keystoretype>
+                <signingRemoveExistingSignatures>true</signingRemoveExistingSignatures>
+                <jarsConfigs>
+                    <jarsConfig>
+                        <jarSet>
+                            <includes>
+                                <include>**/${brandingToken}/**/*commons*.jar</include>
+                            </includes>
+                        </jarSet>
+                        <manifestEntries>
+                            <permissions>sandbox</permissions>
+                        </manifestEntries>
+                    </jarsConfig>
+                <jarsConfigs>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+
+```
+ * **Use Pack200 and set the application name.**
+
+```xml
+<plugin>
+    <groupId>org.bitstrings.maven.plugins</groupId>
+    <artifactId>nbm-maven-plugin</artifactId>
+    <extensions>true</extensions>
+    <executions>
+        <execution>
+            <goals>
+                <goal>webstart-app</goal>
+            </goals>
+            <configuration>
+                <masterJnlpFile>src/main/webstart/${brandingToken}.jnlp</masterJnlpFile>
+                <masterJnlpFileName>${brandingToken}</masterJnlpFileName>
+                <generateJnlpApplicationTemplate>true</generateJnlpApplicationTemplate>
+                <keystore>${jarsigner.keystore}</keystore>
+                <keystorealias>${jarsigner.alias}</keystorealias>
+                <keystorepassword>${jarsigner.storepass}</keystorepassword>
+                <keystoretype>${jarsigner.storetype}</keystoretype>
+                <signingRemoveExistingSignatures>true</signingRemoveExistingSignatures>
+                <applicationName>The Application Name</applicationName>
+                <pack200>true</pack200>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+```
+
