@@ -4,7 +4,9 @@
 
 #### Goal `nbm:webstart-app`
 
- * Multiple signatures handling.
+ * Multiple signatures handling;
+ * New `verifyJnlp` parameter: JNLP verification;
+ * New `validateJnlpDtd` parameter: turns off online JNLP schema validation.
 
 
 **NOTE**
