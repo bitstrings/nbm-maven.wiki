@@ -1,12 +1,10 @@
 **Releases (Stable & Unstable): [Here](https://github.com/bitstrings/nbm-maven/wiki/Releases-%28Stable-&-Unstable%29)**
 
-### Version 3.11.1-2
+### Version 3.11.1-3
 
 #### Goal `nbm:webstart-app`
 
  * Multiple signatures handling;
- * New `verifyJnlp` parameter: JNLP verification;
- * New `validateJnlpDtd` parameter: turns off online JNLP schema validation.
 
 
 **NOTE**
