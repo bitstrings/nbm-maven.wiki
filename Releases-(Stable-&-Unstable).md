@@ -9,13 +9,13 @@ Artifact ID: `nbm-maven-plugin`
 
 ### Stable
 
-Version: **3.11.1-2**
+Version: **3.11.1-3**
 
 Changelog: **https://github.com/bitstrings/nbm-maven/blob/master/CHANGELOG.md**
 
 ### Unstable
 
-Version: **3.11.1-3-SNAPSHOT**
+Version: **3.11.1-4-SNAPSHOT**
 
 Things to Come: **https://github.com/bitstrings/nbm-maven/wiki/Things-to-Come-%28Includes-Usage%29**
 
@@ -25,7 +25,7 @@ Things to Come: **https://github.com/bitstrings/nbm-maven/wiki/Things-to-Come-%2
 <plugin>
     <groupId>org.bitstrings.maven.plugins</groupId>
     <artifactId>nbm-maven-plugin</artifactId>
-    <version>3.11.1-2</version>
+    <version>3.11.1-3</version>
     <extensions>true</extensions>
 </plugin>
 ```
