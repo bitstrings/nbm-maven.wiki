@@ -7,6 +7,7 @@
 |signWar|`boolean`|If `true` the Web Archive (war) will be signed. <br/>**Default: `false`** <br/>**User Property: `nbm.webstart.signWar`** <br/>**Since: `3.11`**|
 |generateJnlpApplicationTemplate|`boolean`|If `true`, create JNLP-INF/APPLICATION_TEMPLATE.JNLP from the jnlp. See http://docs.oracle.com/javase/7/docs/technotes/guides/jweb/signedJNLP.html. <br/>**User Property: `nbm.webstart.generateJnlpApplicationTemplate`** <br/>**Since: `3.11`**|
 |signingThreads|`integer`|The number of threads that should be used to sign the jars. If set to zero (0) it will be set to the number of processors. <br/>**Default: `0`** <br/>**User Property: `nbm.signing.threads`** <br/>**Since: `3.11`**|
+|signingMaximumThreads|`integer`|The number of maximum threads that should be used to sign the jars. If set to zero (0) there will be no limit. <br/>**Default: `0`** <br/>**User Property: `nbm.signing.maxthreads`** <br/>**Since: `3.11.1-4`**|
 |signingForce|`boolean`|If `true`, force signing of the jar file even if it doesn't seem to be out of date or already signed. <br/>**Default: `true`** <br/>**User Property: `nbm.signing.force`** <br/>**Since: `3.11`**|
 |signingTsaCert|`String`|Alias in the keystore for a timestamp authority for timestamped JAR files. <br/>**User Property: `nbm.signing.tsacert`** <br/>**Since: `3.11`**|
 |signingTsaUrl|`String`|URL for a timestamp authority for timestamped JAR files. <br/>**User Property: `nbm.signing.tsaurl`** <br/>**Since: `3.11`**|
@@ -17,6 +18,8 @@
 |autoManifestSecurityEntries|`boolean`|Automatically populate the manifest with security attributes based on the master JNLP configuration. Should be set to `true` unless you explicitly use `<jarsConfig>` and the correct manifest entries. <br/>**Default: `true`**  <br/>**Since: `3.11.1`**|
 |jarsConfigs|`List<JarsConfig>`|Specific configuration for Jars.  <br/>**Since: `3.11.1`**|
 |applicationName|`String`|The application name which can be used as metadata. It is also used for the `Application-Name` manifest attribute value (if `autoManifestSecurityEntries` is enabled). <br/>**Default: `The jnlp information/title or the branding token.`** <br/>**Since: `3.11.1-1`**|
+|includeLocales|`String`|Comma seperated locales, i.e.: ja.<br/>Special values: `*` for all locales and `none` for well, no locales.<br/>**Default: `*`** <br/>**Since: `3.14`**|
+|optimize|`boolean`|Try to optimize the generated content for minimal loading time and size. <br/>**Default: `false`** <br/>**Since: `3.14`**|
 |verifyJnlp|`boolean`|Verify generated webstartable content. <br/>**Default: `true`** <br/>**Since: `3.11.1-2`**|
 |validateJnlpDtd|`boolean`|Online JNLP schema validation.<br/>**Default: `true`** <br/>**Since: `3.11.1-2`**|
 
@@ -65,13 +68,15 @@ Structure:
 <jarsConfigs>
     <jarsConfig>
         <manifestEntries>
-            <permissions/> <!-- sandbox or all-permissions -->
-            <codebase/> <!-- used to restrict the code base of the JAR to specific domains. You may use *. -->
-            <trustedOnly/> <!-- true or false -->
-            <trustedLibrary/> <!-- true or false -->
+            <permissions/> <!-- sandbox or all-permissions (default: jnlp) -->
+            <codebase/> <!-- used to restrict the code base of the JAR to specific domains. You may use *. (default: *)-->
+            <trustedOnly/> <!-- true or false (default: true) -->
+            <trustedLibrary/> <!-- true or false (default: true) -->
             <extraAttributes/>
+            <removeAttributes/>
+            <removeClassPath/> <!-- true or false (default: true) -->
         </manifestEntries>
-        <removeExistingSignatures/> <!-- true or false -->
+        <removeExistingSignatures/> <!-- true or false (default: true) -->
         <jarSet> <!-- not using any set will apply to all jars -->
             <includes>
                 <include/> <!-- ant style pattern -->
@@ -229,4 +234,3 @@ The file is placed inside the `startup.jar`.
     </executions>
 </plugin>
 ```
-
